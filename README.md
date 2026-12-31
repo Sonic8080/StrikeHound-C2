@@ -2,7 +2,8 @@
   <img src="panel/public/icon.png" width="160" alt="STRIKE HOUND">
 </p>
 
-STRIKE HOUND is a self-hosted command-and-control (C2) framework featuring a Windows beacon, a BloodHound-style Active Directory visualization tool (Hound Graph), and an MCP server for AI operators
+STRIKE HOUND is a self-hosted command-and-control (C2) framework featuring a Windows beacon, a BloodHound-style Active Directory visualization tool (Hound Graph), and an MCP server for AI operators.
+
 Created by:Son1c
 
 ## Quick start
