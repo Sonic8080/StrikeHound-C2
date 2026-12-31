@@ -1,0 +1,10 @@
+{
+  "name": "GetUserSPNs",
+  "description": "In-house PowerShell helper: Kerberoastable SPN scan over LDAP. No RSAT, Python or Rubeus required.",
+  "entry": "getuserspns.ps1",
+  "run": "powershell -NoP -ExecutionPolicy Bypass -File \"{dir}\\getuserspns.ps1\" -Domain {domain}",
+  "artifact": "getuserspns.ps1",
+  "source": "",
+  "ref": "built-in",
+  "requires": ["getuserspns.ps1"]
+}

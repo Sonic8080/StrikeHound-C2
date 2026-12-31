@@ -1,0 +1,10 @@
+{
+  "name": "AD Info",
+  "description": "In-house PowerShell helper: domain posture covering password policy, machine account quota, trusts and privileged group membership.",
+  "entry": "adinfo.ps1",
+  "run": "powershell -NoP -ExecutionPolicy Bypass -File \"{dir}\\adinfo.ps1\" -Domain {domain}",
+  "artifact": "adinfo.ps1",
+  "source": "",
+  "ref": "built-in",
+  "requires": ["adinfo.ps1"]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="HOUND GRAPH USER">
+  <defs>
+    <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="41">
+      <stop offset="0" stop-color="#57d38b"/>
+      <stop offset="0.55" stop-color="#32c971"/>
+      <stop offset="1" stop-color="#2bb263"/>
+    </linearGradient>
+    <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="58">
+      <stop offset="0" stop-color="#8e98a2"/>
+      <stop offset="1" stop-color="#5c6670"/>
+    </linearGradient>
+    <clipPath id="sc"><rect x="8" y="10" width="48" height="31" rx="3"/></clipPath>
+  </defs>
+  <!-- grey stand -->
+  <rect x="28.6" y="42" width="6.8" height="10" fill="url(#st)"/>
+  <path d="M17.5 55.2c0-1.8 1.5-3.2 3.4-3.2h22.2c1.9 0 3.4 1.4 3.4 3.2v1.2c0 0.9-0.7 1.6-1.6 1.6H19.1c-0.9 0-1.6-0.7-1.6-1.6z" fill="url(#st)"/>
+  <rect x="23" y="52.6" width="18" height="1.3" rx="0.65" fill="#a7b0b9" opacity="0.5"/>
+  <!-- dark monitor frame -->
+  <rect x="3.5" y="5.5" width="57" height="39" rx="5.5" fill="#0f151c" stroke="#26313b" stroke-width="1"/>
+  <!-- coloured screen -->
+  <rect x="8" y="10" width="48" height="31" rx="3" fill="url(#s)"/>
+  <!-- pictogram -->
+  <circle cx="32" cy="20.2" r="4.1" fill="#fff"/>
+  <path d="M22.6 35.4c0-4.5 3.9-7.2 9.4-7.2s9.4 2.7 9.4 7.2v.6H22.6z" fill="#fff"/>
+  <!-- glass gloss -->
+  <g clip-path="url(#sc)">
+    <path d="M8 13.5C8 12.06 9.06 11 10.5 11H36L18.5 41H11C9.34 41 8 39.66 8 38z" fill="#fff" opacity="0.11"/>
+    <path d="M44.5 11H53.5C54.88 11 56 12.12 56 13.5V25.5L46.5 41H40z" fill="#fff" opacity="0.06"/>
+  </g>
+</svg>

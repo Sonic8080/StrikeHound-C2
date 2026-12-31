@@ -1,0 +1,8 @@
+# Root context for the core image (agent + core build stages).
+data
+.env
+.git
+tools
+**/node_modules
+**/dist
+**/.vite

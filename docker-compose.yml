@@ -1,0 +1,74 @@
+name: strikehound-c2
+
+services:
+  c2-core:
+    build:
+      context: .
+      dockerfile: core/Dockerfile
+    container_name: strikehound-core
+    # Explicit pass-through only. BloodHound/AD graph data is ingested and
+    # stored locally in /data/c2.db; no external BloodHound service is used.
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-}
+      JWT_SECRET: ${JWT_SECRET:-}
+      MCP_API_KEY: ${MCP_API_KEY:-}
+      DEV_CORS: ${DEV_CORS:-0}
+      PORT: "8080"
+      # The panel polls the multi-MB task list every few seconds; glibc's
+      # default per-thread arenas keep that churn as resident memory forever.
+      # Two arenas are plenty for this workload and keep RSS bounded.
+      MALLOC_ARENA_MAX: "2"
+      # The container must bind all interfaces for docker's port mapping to
+      # reach it; BIND_ADDR in .env only chooses the host-side publish address.
+      BIND_ADDR: "0.0.0.0"
+      DB_PATH: /data/c2.db
+      PAYLOAD_DIR: /data/payloads
+      CERT_DIR: /data/certs
+      AGENT_TEMPLATE: /data/templates/strikehound-agent.exe
+      TOOLS_DIR: /opt/tools
+      PANEL_DIR: ""
+      # Compose interpolates these from .env before BIND_ADDR is overridden to
+      # 0.0.0.0 above, so the MCP tab hands out the host-reachable loopback URLs.
+      MCP_PUBLIC_URL: "http://${BIND_ADDR:-127.0.0.1}:8081/mcp"
+      C2_PUBLIC_URL: "http://${BIND_ADDR:-127.0.0.1}:8080"
+    volumes:
+      - ./data:/data
+      - ./tools:/opt/tools:ro
+    ports:
+      # operator API / integrated panel
+      - "${BIND_ADDR:-127.0.0.1}:8080:8080"
+      # TLS listeners (HTTPS beacon + WSS). Reachable by implants, so this bind
+      # address is separate from the operator API one.
+      - "${LISTENER_BIND:-0.0.0.0}:8443-8452:8443-8452"
+      # raw TCP listeners (4444 is held by iphlpsvc on Windows hosts)
+      - "${LISTENER_BIND:-0.0.0.0}:4445-4454:4445-4454"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  mcp:
+    build: ./mcp
+    container_name: strikehound-mcp
+    environment:
+      C2_URL: http://c2-core:8080
+      C2_API_KEY: ${MCP_API_KEY}
+      MCP_PORT: "8081"
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:8081:8081"
+    depends_on:
+      c2-core:
+        condition: service_healthy
+    restart: unless-stopped
+
+  panel:
+    build: ./panel
+    container_name: strikehound-panel
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:8082:80"
+    depends_on:
+      - c2-core
+    restart: unless-stopped

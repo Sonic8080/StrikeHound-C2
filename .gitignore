@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+data/
+dist/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+build/
+agent/build/
+agent/dist/
+panel/dist/
+mcp/dist/
+*.exe
+*.pdb
+*.obj
+.vs/
+.idea/
+.DS_Store
+
+# Fetched third-party toolbox artifacts and generated manifests (run tools/fetch.py).
+# The three built-in helpers are tracked; everything else under tools/ is ignored.
+tools/*
+!tools/README.md
+!tools/fetch.py
+!tools/gen_scan_data.py
+!tools/getuserspns/
+!tools/adinfo/
+!tools/adcs/

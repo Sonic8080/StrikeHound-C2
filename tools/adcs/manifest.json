@@ -1,0 +1,10 @@
+{
+  "name": "ADCS Recon",
+  "description": "In-house PowerShell helper: enumerates enterprise CAs and certificate templates, flags ESC1/ESC2/ESC3 heuristics and low-privilege template ACL writes (ESC4).",
+  "entry": "adcs.ps1",
+  "run": "powershell -NoP -ExecutionPolicy Bypass -File \"{dir}\\adcs.ps1\"",
+  "artifact": "adcs.ps1",
+  "source": "",
+  "ref": "built-in",
+  "requires": ["adcs.ps1"]
+}
